@@ -13,8 +13,10 @@
           <!-- ログイン中のボタン -->
           <a href="{% url 'photo:post' %}"
              class="btn btn-primary my-2">投稿する</a>
-          <a href="{% url 'accounts:logout' %}"
-             class="btn btn-secondary my-2">ログアウト</a>
+          <!-- <a href="{% url 'accounts:logout' %}"
+             class="btn btn-secondary my-2">ログアウト</a> -->
+          <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
+               <button class="text-black" type="submit">ログアウト</button></form>
           {% else %}
           <!-- ログイン状態ではない場合のボタン -->
           <a href="{% url 'accounts:signup' %}"
